@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" ?>
+  <dpinst>
+    <search>
+      <subDirectory>*</subDirectory>
+    </search>
+    <icon>FJIG.ICO</icon>
+    <watermarkPath>SPLASH.BMP</watermarkPath>
+    <legacyMode/>
+    <deleteBinaries/>
+    <suppressEulaPage/>
+    <enableNotListedLanguages/>
+</dpinst>

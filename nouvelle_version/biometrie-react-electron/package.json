@@ -1,0 +1,23 @@
+{
+  "name": "biometrie-react-electron",
+  "version": "1.0.0",
+  "main": "main/electron.js",
+  "scripts": {
+    "react": "npm run dev --prefix vite-project",
+    "backend": "dotnet run --project ../HidFingerprintApi",
+    "electron": "wait-on http://localhost:5173 && electron .",
+    "dev": "concurrently -k -n \"REACT,BACKEND,ELECTRON\" -c \"cyan,green,magenta\" \"npm run react\" \"npm run backend\" \"npm run electron\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^35.1.5",
+    "wait-on": "^8.0.3"
+  },
+  "dependencies": {
+    "path": "^0.12.7"
+  }
+}

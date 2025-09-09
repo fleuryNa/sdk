@@ -1,0 +1,65 @@
+; FJIG USB Camera Setup File
+; Copyright (C) 2012 FUJIFILM Corporation
+; For Windows XP or later (32bit/64bit OS)
+
+[Version]
+LayoutFile=Layout.inf
+Signature="$Windows NT$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%FUJI%
+DriverVer=11/16/2012,0.2.0.0
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+[DestinationDirs]
+DefaultDestDir=11                   ; LDID_SYS
+CopyFiles.Sys=11                    ; LDID_SYS
+CopyFiles.Sys32=10,system32\drivers
+CopyFiles.Windows=10                ; LDID_WIN
+
+[Manufacturer]
+%Mfg%=Models,NTx86,NTamd64
+
+; for 32bit OS
+[Models.NTx86]
+%USB\VID_04CB&PID_FF80.DeviceDesc%=Model.FujiImg_USB,USB\VID_04CB&PID_FF80
+
+; for 64bit OS
+[Models.NTamd64]
+%USB\VID_04CB&PID_FF80.DeviceDesc%=Model.FujiImg_USB,USB\VID_04CB&PID_FF80
+
+[Model.FujiImg_USB]
+Include=sti.inf
+Needs=STI.USBSection
+
+SubClass=StillImage
+DeviceType=2
+Capabilities=0
+AddReg=AddReg.FujiImg_USB
+CopyFiles=CopyFiles.Sys
+DelFiles=DelFiles.Sys
+
+[Model.FujiImg_USB.Services]
+Include=sti.inf
+Needs=STI.USBSection.Services
+
+[AddReg.FujiImg_USB]
+HKR,,DevLoader,,*NTKERN
+HKR,,NTMPDriver,,usbscan.sys
+
+[CopyFiles.Sys]
+
+[DelFiles.Sys]
+; Temporarily delete this file from windows\system during install so it
+; doesn't conflict with new location in windows\system32
+usbscan.sys,,,1
+
+[Strings]
+FUJI = "FUJIFILM"
+Mfg = "FUJIFILM Corporation"
+USB\VID_04CB&PID_FF80.DeviceDesc = "FJIG USB Camera"
+
+DiskDesc = "FUJIFILM Image Driver Disk"
+usbscan.SvcDesc = "USB スキャナ ドライバ"
